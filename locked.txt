@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+5964421fa45a01fb8f950e54cb47445d7a0b4851d3bd08c94d27382354ced326  Theorems/HermiteLindemann/A.lean
+494f0f5c15993c1beda11d07e5e6f7f7439684bb2b77cdf559af356844a51a49  Theorems/HermiteLindemann/B.lean
+fc95e6abb74b5a32c436d34b10e0afd7cb10f801500e7581fe8c0438e21a4e00  Theorems/HermiteLindemann/Equiv.lean
