@@ -1,27 +1,17 @@
-# <Theorem name>
+# Hermite–Lindemann theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For every non-zero algebraic number `α`, `e^α` is transcendental. In Lean: `∀ α : ℂ, IsAlgebraic ℚ α → α ≠ 0 → Transcendental ℚ (Complex.exp α)`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Lindemann–Weierstrass theorem" (lead and "Naming"); Wiedijk, *Formalizing 100 Theorems*, item 56; F. Lindemann, "Über die Zahl π", *Math. Ann.* 20 (1882), 213–225.
+**Status:** parked, Tier 2.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+**Reason (from the issue):** the proof needs the whole algebraic half of Lindemann–Weierstrass, which is not in our pinned Mathlib (only `Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean` is). It breaks into three large pieces: the non-vanishing lemma over a splitting field with its Galois action, integrality and `p!`-divisibility of the conjugate sums, and the reduction with the exponent-grouping step. The estimate is several thousand lines of Lean, a multi-week project rather than a theorem within the prove budget. The statement is already formalized in Lean elsewhere (Wiedijk's list credits Morris and Zhao), so a split would reproduce known work, and our Tier 3 effort goes to statements on Lean's 1000+ "missing" list instead. See [the issue](https://github.com/TuriMath/hermite-lindemann-theorem/issues/1).
 
-## What is here
+## What is checked
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+Only the statement. `A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other, and `Equiv.lean` proves they are equivalent; they are locked. There is **no proof**: `Proof.lean` does not exist, and the theorem is not verified. The locked statement can be reopened by removing the `parked` label if the project is ever taken on.
 
-## How it was proved
-
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +19,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
